@@ -26,7 +26,9 @@ Base URL: https://api.newsexplorer.sevencomets.com
 - Tratamento centralizado de erros
 - Logs de requisição e erro
 - Testes de integração com **Jest** e **Supertest**
-- Deploy em servidor próprio na **Google Cloud**
+- Deploy, inicialmente, em servidor próprio na **Google Cloud**, posteriormente, em **Render**
+  (**Web Service**) com domínio customizado
+- Banco de dados gerenciado via MongoDB Atlas
 
 ---
 
@@ -34,10 +36,45 @@ Base URL: https://api.newsexplorer.sevencomets.com
 
 - **Runtime:** Node.js
 - **Framework:** Express
-- **Banco de dados:** MongoDB
+- **Banco de dados:** MongoDB (Atlas)
 - **Auth:** JWT
 - **Testes:** Jest, Supertest
-- **Deploy:** Google Cloud (VM)
+- **Deploy:** Render
+
+---
+
+## 🚀 Evolução da Infraestrutura
+
+Durante a manutenção do projeto, a infraestrutura foi migrada de uma máquina virtual no Google
+Cloud para uma arquitetura baseada em serviços gerenciados.
+
+#### Arquitetura atual
+
+- Frontend: Vercel
+- Backend: Render
+- Banco de dados: MongoDB Atlas
+- Autenticação: JWT
+- Domínio personalizado da API: `api.newsexplorer.sevencomets.com`
+
+#### Motivações da migração
+
+- Redução de custos operacionais
+- Simplificação do processo de deploy
+- Eliminação da necessidade de gerenciamento manual de servidor
+- Preservação do domínio público da API sem impacto para o frontend
+
+#### Atividades realizadas
+
+- Publicação do backend no Render a partir do GitHub
+- Configuração de variáveis de ambiente em produção
+- Configuração de domínio personalizado
+- Atualização dos registros DNS
+- Emissão automática de certificado SSL
+- Integração com MongoDB Atlas
+- Validação completa do fluxo de autenticação e persistência de dados
+
+A aplicação continua acessível pelos mesmos endpoints públicos, mantendo compatibilidade total
+com o frontend já hospedado na Vercel.
 
 ---
 

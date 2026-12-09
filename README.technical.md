@@ -63,7 +63,7 @@ Aqui foi desenvolvida a **API RESTful** responsável por:
 - Proteger rotas com middleware de autorização
 - Registrar logs de requisições e erros
 - Validar corpo, cabeçalho e parâmetro com `celebrate/Joi`
-- Rodar em modo de produção via servidor configurado com `HTTPS`
+- Operar em ambiente de produção com HTTPS e domínio customizado
 
 Este back‑end permite o uso completo do front‑end construído na Fase 1.
 
@@ -411,19 +411,19 @@ Snippet:
 
 ## 📦 8. Instalação e Execução
 
-1️⃣ Clone o repositório
+### 1️⃣ Clone o repositório
 
 ```shell
 git clone git@github.com:VanessaYuriAB/news-explorer-backend.git
 ```
 
-2️⃣ Instale as dependências
+### 2️⃣ Instale as dependências
 
 ```shell
 npm install
 ```
 
-3️⃣ Execute em modo desenvolvimento
+### 3️⃣ Execute em modo desenvolvimento
 
 ```shell
 npm run dev
@@ -454,17 +454,7 @@ _O `NVM` irá ler automaticamente o arquivo `.nvmrc` e ativar a versão indicada
 nvm install
 ```
 
-- No servidor (`VM`):
-
-```Shell
-nvm use
-npm install
-```
-
-_Isso garante que tanto a máquina local quanto a `VM` usem a **mesma versão do `Node`**,
-evitando erros de dependências sensíveis à versão, por exemplo o `bcrypt`._
-
-### Executar testes
+### 4️⃣ Executar testes
 
 ```shell
 npm run test
@@ -484,7 +474,38 @@ npm run test
 
 ## 🔐 9. Implantação
 
-### Ambiente de Produção (`PM2` + `VM`):
+### Ambiente de Produção Atual (Render + MongoDB Atlas):
+
+- Aplicação hospedada no Render (Web Service)
+- Deploy automatizado via GitHub
+- Variáveis de ambiente gerenciadas pelo Render
+- Banco de dados hospedado no MongoDB Atlas
+- SSL emitido automaticamente pela plataforma
+- Domínio personalizado:
+  https://api.newsexplorer.sevencomets.com
+
+#### Migração de Infraestrutura
+
+Após a conclusão do projeto, o backend foi migrado de uma VM no Google Cloud para o Render.
+
+A migração teve como objetivos:
+
+- redução de custos
+- simplificação do deploy
+- eliminação da manutenção do servidor
+- preservação do domínio público da API
+
+A API permaneceu acessível através de:
+
+https://api.newsexplorer.sevencomets.com
+
+sem necessidade de alterações no frontend.
+
+### Ambiente de Produção Inicial (Legado - Google Cloud VM + PM2):
+
+⚠️ Esta configuração foi utilizada na primeira versão da aplicação em produção. Atualmente
+o backend está hospedado no Render e esta seção permanece apenas para fins de documentação
+histórica.
 
 - Servidor configurado na nuvem (`Google Cloud` recomendado)
 - Domínio configurado e apontando para o servidor
@@ -493,7 +514,7 @@ npm run test
   arquivo `ecosystem.config.js` para iniciar o processo do `PM2`com ambiente em produção
 - API acessível via domínio: `https://api.newsexplorer.sevencomets.com`
 
-### Arquivo `ecosystem.config.js`:
+#### Arquivo `ecosystem.config.js`:
 
 O projeto utiliza o arquivo para gerenciar o processo em produção via `PM2`, garantindo
 restart automático, logs persistentes e variáveis de ambiente específicas para produção.
