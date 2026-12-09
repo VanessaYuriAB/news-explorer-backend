@@ -198,7 +198,7 @@ mongoose
   .connect(`${process.env.MONGODB_URI}/${process.env.DB_NAME}`)
   .then(() => {
     console.log(
-      `Conectado ao Mongo DB: o nome do banco de dados é ${process.env.DB_NAME}`,
+      `Conectado ao Mongo DB: o nome do database utilizado é ${mongoose.connection.db.databaseName}`,
     );
   })
   .catch((err) => {
