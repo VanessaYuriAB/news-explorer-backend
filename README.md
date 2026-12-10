@@ -82,7 +82,7 @@ com o frontend já hospedado na Vercel.
 
 Este backend é consumido pelo front-end React disponível em:
 
-👉 https://news-explorer-front-end.vercel.app
+👉 https://news-explorer-full.vercel.app
 
 ---
 

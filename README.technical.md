@@ -591,7 +591,7 @@ Assim, a API permanece estável, monitorada e pronta para receber tráfego em pr
 
 Concluído: aplicação full‑stack online 🎉
 
-🔗 https://news-explorer-front-end.vercel.app
+🔗 https://news-explorer-full.vercel.app
 
 [Voltar ao topo 🔝](#top)
 
