@@ -1,5 +1,5 @@
 {
-  "name": "new-explorer-backend",
+  "name": "news-explorer-backend",
   "version": "1.0.0",
   "description": "A search application for recent news based on a keyword, with a profile for storing saved articles.",
   "main": "server.js",
